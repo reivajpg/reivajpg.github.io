@@ -4,7 +4,7 @@ date: 2020-11-17T06:00:00Z
 image: /images/post/m1m2_dfu_restore/Apple-Silicon-M1-macOS-IPSW-Download-Database-v2-1024x576.png
 categories: ["apple", "programming"]
 featured: true
-draft: false
+draft: true
 ---
 M1/M2 DFU Restore
 

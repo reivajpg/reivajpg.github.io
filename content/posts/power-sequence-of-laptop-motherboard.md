@@ -167,7 +167,7 @@ Below mention a chart given signal name and their description.
 
 ### Diagrama de secuencia de encendido para señales de encendido de portátiles / Power On Sequence Diagram For Laptop Power On Signals
 A continuación se muestran los diagramas para las señales de encendido de la computadora portátil.
-![alter-text](/images/post/post-1.png)
+![Diagrama de secuencia de encendido](/images/post/power-on-sequence-diagram.jpg)
 *Diagrama de secuencia de encendido*
 
 
