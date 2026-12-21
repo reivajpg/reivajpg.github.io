@@ -1,29 +1,30 @@
 ---
-title: Instalando Kodi en un Smart TV LG con WebOS
+title: Installing Kodi on an LG Smart TV with WebOS
 date: 2023-04-04T02:00:00Z
 image: /images/post/post-2.png
 categories: ["webos"]
 featured: true
 draft: false
 ---
+[Versión en español →](/posts/install_kodi-es)
 
-## ¿Qué es Kodi?
-Kodi es un centro multimedia gratuito de código abierto (GPL) y multiplataforma que puede centralizar todos sus medios locales, de red y de Internet en una ubicación de fácil acceso; está disponible para casi cualquier plataforma.
+## What is Kodi?
+Kodi is a free, open-source (GPL), cross-platform media center that can centralize all your local, network, and Internet media in one easily accessible location; it is available for almost any platform.
 
-Lamentablemente en la tienda de aplicaciones de LG WebOS Kodi no está disponible, pero el repositorio de Homebrew viene al rescate ...
+Unfortunately, Kodi is not available in the LG WebOS app store, but the Homebrew repository comes to the rescue ...
 
-## Por qué debería de elegir Kodi en lugar de otras alternativas?
-La respuesta es clara y sencilla, los Add-ons. Explicado de forma muy sencilla, los Add-ons son pequeños «programas» o extensiones que nos permitirán realizar diferentes funciones: consultar el tiempo, agregar un servidor propio, enlazar servicios como Plex, ver programas de televisión y un larguísimo etcétera.
+## Why should you choose Kodi over other alternatives?
+The answer is clear and simple: add-ons. Explained very simply, add-ons are small "programs" or extensions that will allow us to perform different functions: check the weather, add our own server, link services such as Plex, watch television programmes, and a very long etcetera.
 
-## ¿Por qué Kodi no está disponible en su LG webOS?
-
-
-Aplicaciones para Smart TV en LG
-Después de terminar el desarrollo de su aplicación, es posible que deba probarla. La aplicación Developer Mode proporciona una forma más rápida de instalar, depurar y probar aplicaciones webOS TV en su televisor. A continuación se muestra el concepto de la aplicación Developer Mode que se conecta entre la TV y la PC.
+## Why is Kodi not available on your LG webOS?
 
 
-El modo desarrollador está habilitado por un tiempo limitado (1000 horas). Una vez que se activa el Modo desarrollador, puede verificar el tiempo restante de la sesión en el campo Sesión restante.
+Smart TV apps on LG
+After finishing developing your application, you may need to test it. The Developer Mode application provides a faster way to install, debug, and test webOS TV applications on your television. Below is the concept of the Developer Mode application connecting between the TV and the PC.
 
-Para ampliar el tiempo restante, conecte el televisor a una red y haga clic en el botón EXTEND. Si el tiempo de la sesión expira, no podrá extender el tiempo de la sesión. Puede extender el tiempo de la sesión con el comando ares -extend-dev desde la CLI.
+
+Developer Mode is enabled for a limited time (1000 hours). Once Developer Mode is activated, you can check the remaining session time in the Remaining Session field.
+
+To extend the remaining time, connect the television to a network and click the EXTEND button. If the session time expires, you will not be able to extend the session time. You can extend the session time with the ares -extend-dev command from the CLI.
 
 https://mirrors.kodi.tv/nightlies/webos/master/

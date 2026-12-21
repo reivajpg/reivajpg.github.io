@@ -1,5 +1,5 @@
 ---
-title: "Control local con ESPHome del módulo Wi-Fi Hisense/Daitsu AEH-W4G2, sin nube"
+title: "Local ESPHome control of the Hisense/Daitsu AEH-W4G2 Wi-Fi module, with no cloud"
 date: 2026-12-18T08:00:00Z
 image: /images/post/post-5.png
 categories: ["ESPHome", "Home Assistant", "hardware"]
@@ -7,24 +7,26 @@ featured: true
 draft: false
 ---
 
-Muchos splits Hisense y Daitsu llevan un dongle Wi-Fi AEH-W4G2 que solo funciona a través de la nube del fabricante (ConnectLife). Si el servidor cae, si cambian la app o si simplemente no quieres que tu aire acondicionado dependa de internet, te quedas sin control remoto. Mi objetivo era el contrario: control 100% local desde Home Assistant, sin tocar la placa principal del equipo.
+[Versión en español →](/posts/aeh-w4g2-esphome-es)
 
-## Qué encontré al abrirlo
+Many Hisense and Daitsu split units come with an AEH-W4G2 Wi-Fi dongle that only works through the manufacturer's cloud (ConnectLife). If the server goes down, if they change the app, or if you simply don't want your air conditioner to depend on the internet, you lose remote control. My goal was the opposite: 100% local control from Home Assistant, without touching the unit's main board.
 
-El módulo monta un SoC RTL8710BL (familia AmebaZ) con 1 MiB de flash. Antes de flashear nada hice lo que hago siempre en oficina técnica: copia de seguridad completa. Con `ltchiptool` volqué la flash entera y los 256 bytes de eFuse, de forma que el firmware original siempre se puede restaurar.
+## What I found when I opened it
 
-El volcado del firmware de serie (`S1798.6.03.08.CM`) me permitió hacer ingeniería inversa sin adivinar: confirmé los pines exactos de UART y RS-485 (`TX=PA23`, `RX=PA18`, `DE/RE=PA14`, 9600 8N1) y extraje la tabla completa del protocolo Hisense `F4 F5 ... F4 FB`, con sus 55 campos. Esa tabla es la que define modos, consignas, velocidades de ventilador y lecturas de sensores.
+The module is built around an RTL8710BL SoC (AmebaZ family) with 1 MiB of flash. Before flashing anything, I did what I always do in the technical office: a complete backup. With `ltchiptool` I dumped the entire flash and the 256 bytes of eFuse, so the original firmware can always be restored.
 
-## El problema que no esperaba
+The dump of the stock firmware (`S1798.6.03.08.CM`) let me reverse-engineer it without guessing: I confirmed the exact UART and RS-485 pins (`TX=PA23`, `RX=PA18`, `DE/RE=PA14`, 9600 8N1) and extracted the complete table of the Hisense `F4 F5 ... F4 FB` protocol, with its 55 fields. That table is what defines modes, setpoints, fan speeds and sensor readings.
 
-Al pasar a ESPHome con LibreTiny, el equipo transmitía pero no recibía: UART0 TX funcionaba y RX estaba completamente mudo. Tras días de diagnóstico localicé la causa raíz en una regresión de LibreTiny v1.13/v1.14, donde el orden de inicialización deja RX deshabilitado. Lo documenté en el issue [libretiny#470](https://github.com/libretiny-eu/libretiny/issues/470) y, mientras tanto, incluí la corrección dentro de mi propio componente para que el proyecto funcione hoy, sin esperar a nadie.
+## The problem I wasn't expecting
 
-También resolví dos detalles prácticos del flasheo: la entrada fiable en modo descarga (`TX2` a GND al alimentar) y un ajuste de `ltchiptool` con adaptadores CH340 que elimina el error `Timeout in read(1024)`.
+When I moved to ESPHome with LibreTiny, the unit transmitted but did not receive: UART0 TX worked and RX was completely silent. After days of diagnosis, I traced the root cause to a regression in LibreTiny v1.13/v1.14, where the initialization order leaves RX disabled. I documented it in issue [libretiny#470](https://github.com/libretiny-eu/libretiny/issues/470) and, in the meantime, included the fix inside my own component so the project works today, without waiting for anyone.
 
-## Resultado
+I also solved two practical flashing details: reliably entering download mode (`TX2` to GND on power-up) and a `ltchiptool` tweak for CH340 adapters that eliminates the `Timeout in read(1024)` error.
 
-El repositorio contiene la guía completa de flasheo, el análisis del firmware original y un componente externo de ESPHome autocontenido. El resultado es control local bidireccional en Home Assistant, actualizaciones OTA cifradas y cero modificaciones en la placa del aire acondicionado. Está probado de extremo a extremo en un Daitsu DS-12KKD WIFI real, incluida la calibración eléctrica contra un interruptor inteligente con medición.
+## Result
 
-Si tienes un Hisense o Daitsu con este dongle, puedes replicarlo siguiendo la guía paso a paso: [github.com/reivajpg/AEH-W4G2-ESPHome](https://github.com/reivajpg/AEH-W4G2-ESPHome).
+The repository contains the complete flashing guide, the analysis of the original firmware and a self-contained external ESPHome component. The result is bidirectional local control in Home Assistant, encrypted OTA updates and zero modifications to the air conditioner's board. It has been tested end to end on a real Daitsu DS-12KKD WIFI, including electrical calibration against a smart switch with metering.
 
-Un apunte de seguridad: el proceso es reversible porque el volcado original queda guardado antes de tocar nada. Esa es la diferencia entre experimentar y hacer ingeniería: siempre existe un camino de vuelta documentado.
+If you have a Hisense or Daitsu with this dongle, you can replicate it by following the step-by-step guide: [github.com/reivajpg/AEH-W4G2-ESPHome](https://github.com/reivajpg/AEH-W4G2-ESPHome).
+
+A note on safety: the process is reversible because the original dump is saved before touching anything. That is the difference between experimenting and doing engineering: there is always a documented way back.

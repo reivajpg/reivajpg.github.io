@@ -1,5 +1,5 @@
 ---
-title: "Causa raíz de un UART mudo: la regresión RX de LibreTiny en el RTL8710BL"
+title: "Root cause of a silent UART: the LibreTiny RX regression on the RTL8710BL"
 date: 2026-12-19T08:00:00Z
 image: /images/post/post-6.png
 categories: ["firmware", "debugging", "RTL8710BL"]
@@ -7,26 +7,28 @@ featured: true
 draft: false
 ---
 
-Hay fallos que se resisten porque todo parece correcto: el código compila, el puerto abre, transmites y el otro extremo responde… pero tú no recibes ni un byte. Eso me pasó llevando ESPHome al módulo Wi-Fi AEH-W4G2 de un aire acondicionado Daitsu: UART0 transmitía perfectamente y la recepción estaba completamente muerta.
+[Versión en español →](/posts/libretiny-uart0-rtl8710bl-es)
 
-## Descartando sospechosos
+Some faults are stubborn because everything looks right: the code compiles, the port opens, you transmit and the other end replies… but you don't receive a single byte. That is what happened to me while bringing ESPHome to the AEH-W4G2 Wi-Fi module of a Daitsu air conditioner: UART0 transmitted perfectly and reception was completely dead.
 
-Lo primero fue separar hardware de software. El mismo módulo, con su firmware original, comunicaba sin problema por RS-485 con la placa del split, así que el transceptor y el cableado estaban bien. Con un analizador lógico confirmé que las tramas llegaban físicamente al pin RX del RTL8710BL. El problema estaba dentro: el periférico no entregaba los datos al firmware.
+## Ruling out suspects
 
-Después comparé versiones. Con LibreTiny 1.12 la recepción funcionaba; con 1.13 y 1.14, no. Eso acotaba el fallo a una regresión entre versiones, no a mi componente.
+The first step was to separate hardware from software. The same module, running its original firmware, communicated without any problem over RS-485 with the split unit's board, so the transceiver and the wiring were fine. With a logic analyzer I confirmed that the frames were physically reaching the RTL8710BL's RX pin. The problem was inside: the peripheral was not delivering the data to the firmware.
 
-## La causa raíz
+Then I compared versions. With LibreTiny 1.12 reception worked; with 1.13 and 1.14, it did not. That narrowed the fault down to a regression between versions, not to my component.
 
-Revisando el código de inicialización de `realtek-ambz` encontré el orden incorrecto: `SerialClass::begin()` habilita la recepción de UART0 y la interrupción `RUART_IER_ERBI`, pero después llama a `UART_Init()`, que reinicializa el periférico y deja RX deshabilitado. El resultado es exactamente el síntoma observado: TX vivo, RX silencioso, sin errores visibles.
+## The root cause
 
-La corrección consiste en re-habilitar RX y la interrupción ERBI después de la inicialización, en el orden correcto. La verifiqué en hardware real: con el parche, el módulo volvió a recibir las tramas del split y el control bidireccional quedó funcionando.
+Reviewing the `realtek-ambz` initialization code, I found the incorrect order: `SerialClass::begin()` enables UART0 reception and the `RUART_IER_ERBI` interrupt, but then calls `UART_Init()`, which reinitializes the peripheral and leaves RX disabled. The result is exactly the observed symptom: TX alive, RX silent, with no visible errors.
 
-## Confirmación independiente
+The fix is to re-enable RX and the ERBI interrupt after initialization, in the correct order. I verified it on real hardware: with the patch, the module started receiving the split unit's frames again and bidirectional control was working.
 
-Abrí el issue [libretiny#470](https://github.com/libretiny-eu/libretiny/issues/470) con el diagnóstico completo y el arreglo propuesto. Poco después, otro usuario confirmó el mismo fallo en un equipo Hitachi con el mismo SoC y validó tanto la causa como la solución. Esa confirmación en hardware distinto es la mejor prueba de que no era un caso particular de mi instalación.
+## Independent confirmation
 
-Mientras el arreglo se integra aguas arriba, mi proyecto [AEH-W4G2-ESPHome](https://github.com/reivajpg/AEH-W4G2-ESPHome) incluye la corrección dentro del componente, así que quien lo use hoy no tropieza con el fallo.
+I opened issue [libretiny#470](https://github.com/libretiny-eu/libretiny/issues/470) with the complete diagnosis and the proposed fix. Shortly afterwards, another user confirmed the same fault on a Hitachi unit with the same SoC and validated both the cause and the solution. That confirmation on different hardware is the best proof that it was not a quirk of my installation.
 
-La lección que me llevo, aplicable también a cuadros y automatización industrial: cuando un periférico «medio funciona», sospecha del orden de inicialización antes que del cableado. Y documenta la causa raíz con evidencia; un buen informe convierte un fallo de días en una corrección de líneas.
+Until the fix is integrated upstream, my [AEH-W4G2-ESPHome](https://github.com/reivajpg/AEH-W4G2-ESPHome) project includes the correction inside the component, so anyone using it today won't run into the fault.
 
-Si trabajas con la familia RTL8710B y tu UART transmite pero no recibe, empieza por ahí: revisa qué se inicializa después de habilitar la recepción. Te ahorrarás los días que a mí me costó acotar el fallo.
+The lesson I take away, which also applies to electrical panels and industrial automation: when a peripheral "half works", suspect the initialization order before the wiring. And document the root cause with evidence; a good report turns a fault that took days into a fix of a few lines.
+
+If you work with the RTL8710B family and your UART transmits but does not receive, start there: check what gets initialized after reception is enabled. You will save yourself the days it took me to narrow down the fault.

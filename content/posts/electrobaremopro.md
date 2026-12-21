@@ -1,30 +1,32 @@
 ---
-title: "ElectroBaremoPro: baremos, tarifas y presupuestos eléctricos en una PWA que funciona sin cobertura"
+title: "ElectroBaremoPro: price schedules, tariffs and electrical quotes in a PWA that works with no coverage"
 date: 2026-12-15T08:00:00Z
 image: /images/post/post-3.png
-categories: ["oficina técnica", "PWA", "electricidad"]
+categories: ["technical office", "PWA", "electricity"]
 featured: false
 draft: false
 ---
 
-Presupuestar una instalación eléctrica de baja tensión parece sencillo hasta que bajas al detalle: tiempos de montaje por partida, tarifa vigente del fabricante, descuento profesional de tu distribuidor y convenio aplicable. En oficina técnica y en obra, esa información suele estar repartida entre PDFs, Excels y la memoria de cada uno. Y cuando estás en un sótano o un cuarto de contadores sin cobertura, ninguna herramienta en la nube te salva.
+[Versión en español →](/posts/electrobaremopro-es)
 
-## Qué hace ElectroBaremoPro
+Quoting a low-voltage electrical installation seems simple until you get down to the details: installation times per item, the manufacturer's current tariff, your distributor's trade discount and the applicable collective agreement. In the technical office and on site, that information is usually scattered across PDFs, spreadsheets and each person's memory. And when you are in a basement or a meter room with no coverage, no cloud tool will save you.
 
-ElectroBaremoPro es una aplicación web instalable como PWA en Android e iOS, pensada para instaladores electricistas e ingenierías. Reúne en una sola herramienta las tablas oficiales de tiempos de montaje del CETIB (capítulos E1 a E12), referencias a los convenios siderometalúrgicos de Cataluña, la tarifa de aparamenta modular de Schneider Electric y descuentos profesionales de distribuidor.
+## What ElectroBaremoPro does
 
-La base de datos incluye miles de referencias con buscador técnico inteligente: puedes buscar por conceptos como «Dif 4P 300mA» o «Int 40A C 4P» y llegar a la referencia correcta sin conocer su código exacto. Sobre esa base, la calculadora de materiales y el módulo de presupuestos permiten componer una oferta con tiempos y precios coherentes, y guardar favoritos para lo que usas cada semana.
+ElectroBaremoPro is a web application that can be installed as a PWA on Android and iOS, designed for electrical installers and engineering firms. It brings together in a single tool the official CETIB installation-time tables (chapters E1 to E12), references to the Catalan metal-industry collective agreements, Schneider Electric's modular switchgear tariff and distributor trade discounts.
 
-## Pensada para la obra real
+The database includes thousands of part numbers with a smart technical search: you can search by concepts such as "Dif 4P 300mA" or "Int 40A C 4P" and reach the right part number without knowing its exact code. On top of that foundation, the materials calculator and the quoting module let you put together a quote with consistent times and prices, and save favourites for the items you use every week.
 
-La decisión de diseño clave fue el modo offline completo. Con el service worker, la base de datos, la calculadora y los presupuestos funcionan al 100% sin conexión, instalada como una app más en el móvil. Es el mismo criterio que aplico a un cuadro eléctrico: tiene que funcionar en las condiciones reales de uso, no solo en el banco de pruebas.
+## Designed for real site work
 
-También cuido la trazabilidad de los datos: el Excel oficial de tarifa se conserva en el repositorio para auditoría, de modo que cualquier precio se puede contrastar con su fuente. En presupuestos, poder justificar un número vale tanto como el número.
+The key design decision was a fully offline mode. With the service worker, the database, the calculator and the quotes work 100% without a connection, installed like any other app on your phone. It is the same criterion I apply to an electrical panel: it has to work under real conditions of use, not just on the test bench.
 
-## Herramienta hermana
+I also take care with data traceability: the official tariff spreadsheet is kept in the repository for auditing, so any price can be checked against its source. In quoting, being able to justify a number is worth as much as the number itself.
 
-Junto a ElectroBaremoPro mantengo [VoltMetericPro](https://github.com/reivajpg/VoltMetericPro), otra herramienta web orientada al cálculo en instalaciones de baja tensión para el trabajo de oficina técnica. Ambas nacen de la misma idea: convertir el conocimiento normativo y de tarifas que uso a diario en herramientas rápidas, verificables y disponibles en el bolsillo.
+## Sister tool
 
-Código de ElectroBaremoPro: [github.com/reivajpg/ElectroBaremoPro](https://github.com/reivajpg/ElectroBaremoPro).
+Alongside ElectroBaremoPro I maintain [VoltMetericPro](https://github.com/reivajpg/VoltMetericPro), another web tool focused on calculations for low-voltage installations for technical-office work. Both come from the same idea: turning the regulatory and tariff knowledge I use every day into fast, verifiable tools that are available in your pocket.
 
-El proyecto sigue evolucionando con cada tarifa y cada tabla nueva. Mantener los datos al día es parte del trabajo de oficina técnica, y tenerlos en una herramienta propia, auditable y sin conexión marca la diferencia en el día a día.
+ElectroBaremoPro code: [github.com/reivajpg/ElectroBaremoPro](https://github.com/reivajpg/ElectroBaremoPro).
+
+The project keeps evolving with each new tariff and each new table. Keeping the data up to date is part of technical-office work, and having it in a tool of your own, auditable and available offline, makes a difference day to day.

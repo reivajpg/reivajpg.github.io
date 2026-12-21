@@ -1,24 +1,26 @@
 ---
-title: "Reutilizacion de TempTale Ultra"
+title: "Reusing the TempTale Ultra"
 Author: ReivaJPG
 date: 2025-02-22
 categories: ["mod", "Teardown", "flash", "ARM", "STM32"]
 featured: true
 ---
-##Que es TempTales
-TempTale es una línea de monitores de temperatura muy prácticos. Deja uno donde sea sensible justo antes del envío de un producto critico y el destinatario puede  verificar rápidamente que la temperatura del paquete se mantuvo durante todo el envío. Abriendo un archivo PDF generado automáticamente en el dispositivo.
-El dispositivo aparece como un dispositivo de almacenamiento masivo USB con un archivo PDF  a bordo.
+[Versión en español →](/posts/TempTaleDirect-es)
+
+##What is TempTales
+TempTale is a line of very handy temperature monitors. Drop one in wherever is sensitive just before shipping a critical product, and the recipient can quickly verify that the package temperature was maintained throughout the shipment, by opening a PDF file automatically generated on the device.
+The device shows up as a USB mass storage device with a PDF file on board.
 
 
 
 
-##Desarmando el TempTales
-Como funciona 
-Internamente, consta de un microcontrolador STM32 ARM, una memoria flash serial externa, una batería de botón con terminales de soldadura, algunos botones, un oscilador de alta y baja velocidad y un panel LCD desnudo.
+##Taking apart the TempTales
+How it works 
+Internally, it consists of an STM32 ARM microcontroller, an external serial flash memory, a coin cell battery with solder terminals, a few buttons, a high- and low-speed oscillator, and a bare LCD panel.
 
-La pantalla LCD está limpia, ya que la descarga estática en mis dedos provocó un destello de píxeles cuando la toqué por primera vez. Además, preste atención al borde frontal que se encuentra debajo: el vidrio tiene contactos de metal que luego tocan láminas de metal delgadas incrustadas en la tira de espuma blanca gruesa en la parte frontal. El contacto se mantiene en su lugar mediante la carcasa y la placa de circuito impreso.
+The LCD display is clean, as the static discharge from my fingers caused a flash of pixels when I first touched it. Also, pay attention to the front edge underneath: the glass has metal contacts that then touch thin metal foils embedded in the thick white foam strip at the front. The contact is held in place by the enclosure and the printed circuit board.
 
 
-En cuanto al software, solo se necesitan unos pocos componentes para algo como esto. [Un controlador de almacenamiento masivo USB](http://www.keil.com/download/docs/362.asp) , [un controlador de sistema de archivos](http://www.st.com/content/ccc/resource/technical/document/user_manual/61/79/2b/96/c8/b4/48/19/DM00105259.pdf/files/DM00105259.pdf/jcr:content/translations/en.DM00105259.pdf) , [un escritor de PDF](https://github.com/libharu/libharu/) y algo de lógica personalizada para despertar la CPU de un evento de bajo consumo, probablemente la alarma RTC, leer la temperatura y almacenarla en un búfer circular. Justo antes de la enumeración USB, escriba el búfer circular en un archivo PDF. Los posibles componentes de ejemplo se encuentran en los enlaces anteriores.
+As for the software, only a few components are needed for something like this. [A USB mass storage driver](http://www.keil.com/download/docs/362.asp) , [a file system driver](http://www.st.com/content/ccc/resource/technical/document/user_manual/61/79/2b/96/c8/b4/48/19/DM00105259.pdf/files/DM00105259.pdf/jcr:content/translations/en.DM00105259.pdf) , [a PDF writer](https://github.com/libharu/libharu/) and some custom logic to wake the CPU from a low-power event, probably the RTC alarm, read the temperature, and store it in a circular buffer. Just before USB enumeration, write the circular buffer to a PDF file. Possible example components can be found in the links above.
 
-Son dispositivos muy prácticos y espero que en el futuro se utilicen más para la validación de envíos. Sensitech incluso fabrica modelos con GPS y acelerómetros.
+They are very handy devices, and I hope they will be used more in the future for shipment validation. Sensitech even makes models with GPS and accelerometers.

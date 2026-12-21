@@ -1,5 +1,5 @@
 ---
-title: "Comó obtener acceso Root en su LG TV con WebOS"
+title: "How to Get Root Access on Your LG TV with WebOS"
 date: 2023-05-04T01:00:00Z
 image: /images/post/root_webos/webOS-6.0-New-Home.webp
 categories: ["webos", "root", "mod"]
@@ -7,6 +7,7 @@ featured: true
 draft: false
 ---
 
+[Versión en español →](/posts/root_webos-es)
 
 # How to root your LG TV with WebOS installed
 Information taken from this [post](https://gist.github.com/throwaway96/e811b0f7cc2a705a5a476a8dfa45e09f)

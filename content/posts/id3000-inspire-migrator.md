@@ -1,5 +1,5 @@
 ---
-title: "Migrar centrales Notifier ID3000 a Inspire E10 sin perder dispositivos ni reglas Cause & Effect"
+title: "Migrating Notifier ID3000 panels to Inspire E10 without losing devices or Cause & Effect rules"
 date: 2026-12-20T08:00:00Z
 image: /images/post/post-7.png
 categories: ["PCI", "Notifier", "Python"]
@@ -7,24 +7,26 @@ featured: true
 draft: false
 ---
 
-En protección contra incendios hay instalaciones que funcionan desde hace años con centrales Notifier ID3000 e ID2000. Cuando toca modernizar a una Inspire E10, la migración no es solo cambiar la central: hay que conservar lazos, dispositivos, zonas, etiquetas y, lo más delicado, las reglas Cause & Effect que definen qué ocurre cuando salta cada detector. En un sistema PCI, perder una regla no es un inconveniente: es un problema de seguridad y de normativa.
+[Versión en español →](/posts/id3000-inspire-migrator-es)
 
-## Dónde falla la migración estándar
+In fire protection, there are installations that have been running for years with Notifier ID3000 and ID2000 panels. When the time comes to modernize to an Inspire E10, the migration is not just a matter of swapping the panel: loops, devices, zones and labels all have to be preserved and, most delicately of all, the Cause & Effect rules that define what happens when each detector triggers. In a fire protection system, losing a rule is not an inconvenience: it is a safety and regulatory problem.
 
-La importación integrada de Honeywell deja flecos conocidos. Los lazos pueden quedarse en modo legacy CLIP en lugar de pasar a OPAL. Pulsadores manuales y módulos monitor se colapsan en módulos genéricos M710, perdiendo su identidad. Las sirenas de lazo se importan como salidas M701 sin canal de flash. Y algunas reglas Cause & Effect simplemente desaparecen en el proceso. Corregir eso a mano, dispositivo a dispositivo, en una instalación grande es lento y propenso a errores.
+## Where the standard migration falls short
 
-## Qué construí
+Honeywell's built-in import leaves known loose ends. Loops can be left in legacy CLIP mode instead of being converted to OPAL. Manual call points and monitor modules collapse into generic M710 modules, losing their identity. Loop sounders are imported as M701 outputs with no flash channel. And some Cause & Effect rules simply disappear in the process. Fixing that by hand, device by device, on a large installation is slow and error-prone.
 
-ID3000_Inspire_Migrator es una herramienta de escritorio para Windows, escrita en Python con Tkinter y sin dependencias de terceros en tiempo de ejecución. Lee directamente la base de datos original de la ID3000 (`.mdb`, con alternativa `.XLS`), incluyendo instalaciones multipanel en red, y la cruza con el paquete OPAL exportado desde la CLSS Configuration Tool de Honeywell.
+## What I built
 
-Con ese cruce, la herramienta automatiza la conversión a OPAL manteniendo la integridad referencial completa entre `configuration.xml`, `labels.xml`, la jerarquía lógica de zonas y `CauseAndEffect.json`. Distingue pulsadores reales (M700KAC) de módulos monitor (M710), genera el canal de flash para sirenas con flash NFXI-WSF/BSF con su UUID y perfiles de alarma, y permite revertir conversiones sin dejar referencias huérfanas. Las reglas de mapeo son editables mediante un JSON, porque cada instalación tiene sus particularidades.
+ID3000_Inspire_Migrator is a desktop tool for Windows, written in Python with Tkinter and no third-party runtime dependencies. It reads the original ID3000 database directly (`.mdb`, with `.XLS` as an alternative), including networked multi-panel installations, and cross-references it with the OPAL package exported from Honeywell's CLSS Configuration Tool.
 
-## Resultado
+With that cross-reference, the tool automates the conversion to OPAL while maintaining complete referential integrity across `configuration.xml`, `labels.xml`, the logical zone hierarchy and `CauseAndEffect.json`. It distinguishes real call points (M700KAC) from monitor modules (M710), generates the flash channel for NFXI-WSF/BSF sounder strobes with their UUID and alarm profiles, and allows conversions to be reverted without leaving orphaned references. The mapping rules are editable through a JSON file, because every installation has its own particularities.
 
-El objetivo es que el técnico de PCI dedique su tiempo a verificar la instalación, no a reconstruir a mano lo que la migración perdió. La herramienta tiene CI que compila el ejecutable de Windows y está publicada con licencia MIT.
+## Result
 
-Este proyecto conecta directamente con mi trabajo en oficina técnica y con la normativa de sistemas de protección contra incendios (RIPCI): la tecnología solo es útil si respeta la lógica de seguridad que ya estaba programada.
+The goal is for the fire protection technician to spend their time verifying the installation, not manually rebuilding what the migration lost. The tool has CI that builds the Windows executable and is published under the MIT license.
 
-Código y descargas: [github.com/reivajpg/ID3000_Inspire_Migrator](https://github.com/reivajpg/ID3000_Inspire_Migrator).
+This project connects directly with my work in the technical office and with the regulations for fire protection systems (RIPCI): technology is only useful if it respects the safety logic that was already programmed.
 
-La herramienta no sustituye la verificación en campo ni la puesta en marcha reglamentaria: automatiza la conversión de datos para que el técnico pueda concentrarse exactamente en esa verificación, con la configuración íntegra y trazable.
+Code and downloads: [github.com/reivajpg/ID3000_Inspire_Migrator](https://github.com/reivajpg/ID3000_Inspire_Migrator).
+
+The tool does not replace on-site verification or regulatory commissioning: it automates the data conversion so the technician can focus precisely on that verification, with the configuration intact and traceable.

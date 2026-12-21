@@ -1,35 +1,37 @@
 ---
-title: "Secuencia de arranque de la placa base de un laptop"
+title: "Laptop Motherboard Power-On Sequence"
 date: 2023-05-31T10:00:00Z
 image: /images/post/post-2.png
 categories: ["laptop","motherboard","repair"]
 featured: false
 draft: false
 ---
-## Secuencia de arranque de la placa base de un laptop
+[Versión en español →](/posts/power-sequence-of-laptop-motherboard-es)
 
-Comprender la secuencia de potencia de las placas base de las computadoras portátiles es muy importante. En primer lugar, la secuencia de potencia es el intercambio de voltajes y señales entre los chips de la placa base.
+## Laptop Motherboard Power-On Sequence
 
-En segundo lugar, esto sucede antes de que aparezca algo en la pantalla.
+Understanding the power sequence of laptop motherboards is very important. First, the power sequence is the exchange of voltages and signals between the chips on the motherboard.
 
-La secuencia de potencia es la fase en la que la placa base se prepara para funcionar. Esta fase consiste en enviar órdenes a diferentes generadores de voltaje desde algunos circuitos integrados. En segundo lugar, recibir la confirmación garantiza que los principales circuitos integrados de la placa base funcionen.
+Second, this happens before anything appears on the screen.
 
-La secuencia de potencia debe tener lugar en un orden específico. En segundo lugar, si no se envía o recibe una señal o confirmación, esta fase se detiene allí y, finalmente, nada funcionará.
+The power sequence is the phase in which the motherboard prepares itself to operate. This phase consists of sending commands to different voltage generators from some integrated circuits. Second, receiving the confirmation ensures that the motherboard's main integrated circuits work.
 
-La secuencia de potencia se utiliza para [solucionar problemas de la placa base de la computadora portátil](https://displaymonk.com/laptop-chip-level-repair-career-guide/) mediante la prueba de voltajes porque la ausencia de algunos voltajes indica problemas con algunos circuitos integrados. También en algunos esquemas, se describe la secuencia de potencia, lo que facilita la resolución de problemas.
+The power sequence must take place in a specific order. Second, if a signal or confirmation is not sent or received, this phase stops there and, ultimately, nothing will work.
+
+The power sequence is used to [troubleshoot laptop motherboard problems](https://displaymonk.com/laptop-chip-level-repair-career-guide/) by testing voltages, because the absence of some voltages indicates problems with some integrated circuits. Also, in some schematics, the power sequence is described, which makes troubleshooting easier.
 
 
-### Pasos para verificar el voltaje y la secuencia de señal para la placa base de la computadora portátil en el escenario
-Los escalones se conocen como escaleras para voltajes y señales. Estos pasos se dan a continuación.
+### Steps to Check the Voltage and Signal Sequence for the Laptop Motherboard on the Bench
+The steps are known as ladders for voltages and signals. These steps are given below.
 
 1. ALWAYS VOLTAGE Checking:
-    Estos voltajes se genera antes de que se presione el botón de encendido. Se proporcionan 3 voltios a SIO y EC BIOS.
+    These voltages are generated before the power button is pressed. 3 volts are provided to the SIO and EC BIOS.
 
 2. After Pressing The POWER BUTTON:
-    Una vez que el botón de encendido presiona SIO([Super I/O](https://en.wikipedia.org/wiki/Super_I/O)) para informar al PCH y encender los [buck converters](https://en.wikipedia.org/wiki/Buck_converter) uno tras otro.
+    Once the power button is pressed, the SIO ([Super I/O](https://en.wikipedia.org/wiki/Super_I/O)) informs the PCH and turns on the [buck converters](https://en.wikipedia.org/wiki/Buck_converter) one after another.
 
 3. POWER ON VOLTAGES check:
-    Los voltajes después del encendido debe producirse como se indica a continuación:
+    The voltages after power-on must be produced as indicated below:
         3.3 Volt
         5 Volt
         1.8 Volt
@@ -39,76 +41,76 @@ Los escalones se conocen como escaleras para voltajes y señales. Estos pasos se
         0.9 GFX Core
 
 4. POWER GOOD Signal Check:
-    El PCH recibe la señal de confirmación de la señal SYS PWR OK que dice que toda la energía está bien.
+    The PCH receives the confirmation signal from the SYS PWR OK signal, which says that all the power is OK.
 
 5. RESET Signal Check:
-    El PCH genera una señal PLTRST para borrar los valores basura de la placa base y restablecer la placa base.
+    The PCH generates a PLTRST signal to clear the garbage values from the motherboard and reset the motherboard.
 
-6. CLOCK SIgnal Check:
-    El CLOCK comienza a generar diferentes frecuencias según los requisitos de los chips.
+6. CLOCK Signal Check:
+    The CLOCK starts generating different frequencies according to the requirements of the chips.
 
 7. Starts Reading BIOS:
-    En este paso, la CPU comienza a leer [BIOS](https://en.wikipedia.org/wiki/BIOS) .
+    In this step, the CPU starts reading the [BIOS](https://en.wikipedia.org/wiki/BIOS).
 
 8. POST Checking By Motherboard:
-    En este paso, la placa base prueba todos los chips y dispositivos en este proceso que también se denomina 'Autocomprobación de encendido'.
+    In this step, the motherboard tests all the chips and devices in this process, which is also called the 'Power-On Self-Test'.
 
-##### Estados de energía de la placa base para comprender el poder de la placa base de la computadora portátil en las etapas de secuencia:
+##### Motherboard Power States for Understanding Laptop Motherboard Power in the Sequence Stages:
 
-Estos son los estados del portátil en función de su consumo de energía, ya conoces dos estados que son:
-        Enciendes la Laptop.
-        La computadora portátil se apaga por usted.
+These are the states of the laptop based on its power consumption; you already know two states, which are:
+        You turn on the laptop.
+        The laptop is turned off by you.
 
-Los estados de la placa base se mencionan en el carácter 'Sx' donde la x es un número entre 0 y 5.
+The motherboard states are mentioned with the character 'Sx', where x is a number between 0 and 5.
 
 S0 State:
-    Funcionando, el sistema es totalmente utilizable, todos los componentes tienen voltaje.
+    Working, the system is fully usable, all components have voltage.
 
 S1, S2, S3 State:
-    Suspender, la computadora portátil parece estar apagada, la computadora portátil consume menos energía que en el estado S0, la RAM tiene su voltaje y se mantiene actualizada. Para despertar la computadora portátil de este estado de suspensión, solo necesita presionar una tecla en el teclado o mover el mouse.
+    Suspend, the laptop appears to be off, the laptop consumes less power than in the S0 state, the RAM has its voltage and is kept refreshed. To wake the laptop from this suspend state, you only need to press a key on the keyboard or move the mouse.
 
 S4 State:
-    Hibernate, el sistema parece estar apagado y el consumo de energía se reduce al nivel más bajo. Se mantiene una imagen de la RAM en el disco porque la RAM pierde sus voltajes, para activar la computadora portátil debe presionar el botón de encendido.
+    Hibernate, the system appears to be off and power consumption is reduced to the lowest level. An image of the RAM is kept on the disk because the RAM loses its voltages; to activate the laptop, you must press the power button.
 
 S5 State:
-    En este estado, la placa base de la computadora portátil se apaga.
+    In this state, the laptop motherboard is off.
 
 
 
-### Tipos de voltajes en la placa base para etapas de secuencia de encendido:
+### Types of Voltages on the Motherboard for Power-On Sequence Stages:
 
-Hay cuatro etapas en la placa base de la computadora portátil que se detallan a continuación:
+There are four stages on the laptop motherboard, which are detailed below:
 
-#### Always Supply Voltage Type (ALWS or AUX or AL) / Suministros de voltaje siempre activos (ALWS o AUX o AL):
-        Estos voltajes siempre están presentes incluso cuando la computadora portátil está apagada, con una condición: la batería debe estar colocada o el cargador enchufado. Estos voltajes son:
+#### Always Supply Voltage Type (ALWS or AUX or AL):
+        These voltages are always present even when the laptop is off, with one condition: the battery must be installed or the charger plugged in. These voltages are:
 
-    5 voltios CC
-    3,3 voltios CC
-Los 5 voltios y los 3,3 voltios provienen de circuitos integrados generadores de voltaje en la placa base .
+    5 volts DC
+    3.3 volts DC
+The 5 volts and the 3.3 volts come from voltage-generator integrated circuits on the motherboard.
 
-#### Suspension Voltage Type (SUS ON) / Suministro de voltaje de suspensión (SUS ON)
-        Estos voltajes están presentes en modo suspendido o dormido (S1, S2, S3):
+#### Suspension Voltage Type (SUS ON)
+        These voltages are present in suspend or sleep mode (S1, S2, S3):
 
-    5 voltios CC
-    3,3 voltios CC
-    Voltaje de RAM (para DDR1: 2,5 voltios, para DDR2: 1,8 voltios, para DDR3: 1,5 voltios, para DDR4: 1,2 voltios)
-Tenga en cuenta que el 5 Volt y el 3.3 Volt no son los mismos que los ALWS, hay otros bucks que genera esos 5 voltios y 3.3 Volt.
+    5 volts DC
+    3.3 volts DC
+    RAM voltage (for DDR1: 2.5 volts, for DDR2: 1.8 volts, for DDR3: 1.5 volts, for DDR4: 1.2 volts)
+Note that the 5 Volt and the 3.3 Volt are not the same as the ALWS; there are other bucks that generate those 5 volts and 3.3 Volt.
 
 #### Power On Voltage Type (RUN) (S0 State)
-        Todos los componentes tienen ahora sus voltajes. Hay un suministro de 1,05 voltios y también se hace 1,8 voltios.
+        All components now have their voltages. There is a 1.05 volt supply and 1.8 volts is also produced.
 
-#### CPU Core Voltage Type / Tipo de voltaje del núcleo de la CPU
-        La CPU requiere voltaje central, por ejemplo, una corriente alta de aproximadamente 20 amperios a 30 amperios. El chip de gráficos de la placa base más nuevo también está integrado en la CPU. Por lo tanto, también se requiere el voltaje del núcleo de gráficos. Estos voltajes son voltajes de núcleo GFX. Estos voltajes son aproximados:
+#### CPU Core Voltage Type
+        The CPU requires core voltage, for example, a high current of approximately 20 amps to 30 amps. The graphics chip on the newer motherboard is also integrated into the CPU. Therefore, the graphics core voltage is also required. These voltages are GFX core voltages. These voltages are approximately:
 
-    CPU Core = 0,8 voltios a 1,5 voltios / 20 amperios a 30 amperios.
+    CPU Core = 0.8 volts to 1.5 volts / 20 amps to 30 amps.
 
-    GFX Core = 0,8 voltios a 1,5 voltios / 10 amperios a 20 amperios.
+    GFX Core = 0.8 volts to 1.5 volts / 10 amps to 20 amps.
 
 
-#### Voltages de entrada de la placa base del ordenador portátil
-        Hay dos fuentes de entrada de energía en la placa base de una computadora portátil, una es la entrada del adaptador y otra es la entrada de la batería.
+#### Laptop Motherboard Input Voltages
+        There are two power input sources on a laptop motherboard: one is the adapter input and the other is the battery input.
 
-La entrada del adaptador y la sección de carga de la batería se denominan secciones VIN (Voltage Injection). Esta sección decide qué energía debe enviarse al interior. Esta sección tiene otra tarea que es la carga de batería(Battery Charging) donde se utilizan varios buck converters para cumplir con esta tarea.
+The adapter input and the battery charging section are called VIN (Voltage Injection) sections. This section decides what power should be sent inside. This section has another task, which is battery charging (Battery Charging), where various buck converters are used to fulfill this task.
 
 
 
@@ -130,7 +132,7 @@ The following are laptop motherboard power on signals:
 | RSMRST             | SIO generates 3 Volt at this pin                                           |
 | PM_PWRBTN          | Post power button to PCH 3 Volt variation.                                 |
 | SLP_4 SLP_3        | PCH generates 3 Volts send to SIO giving confirmation to turn on the power |
-| SYSON, SUSP, VR ON | All buck converters turn on one by one                                     | 
+| SYSON, SUSP, VR ON | All buck converters turn on one by one                                     |
 
 
 ### Signal Name And Description For Laptop Power On Signals
@@ -165,14 +167,14 @@ Below mention a chart given signal name and their description.
 
 
 
-### Diagrama de secuencia de encendido para señales de encendido de portátiles / Power On Sequence Diagram For Laptop Power On Signals
-A continuación se muestran los diagramas para las señales de encendido de la computadora portátil.
-![Diagrama de secuencia de encendido](/images/post/power-on-sequence-diagram.jpg)
-*Diagrama de secuencia de encendido*
+### Power On Sequence Diagram For Laptop Power On Signals
+Below are the diagrams for the laptop power-on signals.
+![Power-on sequence diagram](/images/post/power-on-sequence-diagram.jpg)
+*Power-on sequence diagram*
 
 
-### Señales de encendido de portátiles para placas base generales / Laptop Power On Signals For General Motherboards
-A continuación se muestran las señales de encendido para placas base generales. / Below is the power on signals for general Motherboards.
+### Laptop Power On Signals For General Motherboards
+Below is the power on signals for general Motherboards.
 
 
 | SIGNAL NAME              | DESCRIPTION                                                                                                         |
@@ -199,5 +201,5 @@ A continuación se muestran las señales de encendido para placas base generales
  
 
 
-![Fuente](https://displaymonk.com/power-sequence-of-laptop-motherboard/)
-[Fuente Intel](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/ia-adv-board-bring-up-paper.pdf)
+![Source](https://displaymonk.com/power-sequence-of-laptop-motherboard/)
+[Intel source](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/ia-adv-board-bring-up-paper.pdf)
