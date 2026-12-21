@@ -2,7 +2,7 @@
 unlisted: true
 title: "Secuencia de arranque de la placa base de un laptop"
 date: 2023-05-31T10:00:00Z
-image: /images/post/post-2.png
+image: /images/post/power-on-sequence-diagram.jpg
 categories: ["laptop","motherboard","repair"]
 featured: false
 draft: false
