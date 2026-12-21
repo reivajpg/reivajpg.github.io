@@ -1,44 +1,35 @@
 ---
-title: About The Author
-#image: /images/author.png
-description: "meta description"
+title: About me
+description: "Javier Pelegrín González — electrical design, industrial automation and embedded systems in Barcelona."
 layout: about
 education:
-  title: Formal Education
+  title: Education
   degrees:
-    - university: "ISPJAE University"
-      content: "2016 • 2019 • Ing Automatic & Electronic"
+    - university: "UNED"
+      content: "In progress • BEng in Industrial Electronic and Automation Engineering"
+    - university: "UPC School, Barcelona"
+      content: "Micro-credential in Fire Protection Systems Regulations"
+    - university: "CUJAE, Cuba"
+      content: "2016 • 2019 • Automation and Electronics Engineering"
     - university: "IPI"
-      content: "2007 • 2011 • Technical Bachelor in Electronics"
-    # - university: "Easteast University"
-    #  content: "1985 • 1991 • gravida nibh velvelit auctor alimo quet menean solli"
-    #- university: "Southeast University"
-    #  content: "1985 • 1991 • gravida nibh velvelit auctor alimo quet menean solli"  
+      content: "2007 • 2011 • Technical Baccalaureate in Electronics"
 
 experience:
-  title: Work Experience
+  title: Professional background
   list:
-    - First Officer in Electrical Industrial Maintenance
-    - RGB Elec. Partner.(2019-2022) General administration, with two technicians in charge. Repair and maintenance of electronic equipment, including computers, printers, audio and video systems, and other electronic devices.
-    - RGB Elec. Technicians(2015-2019) Diagnosis and resolution of technical problems in electronic equipment. Installation and configuration of electronic systems, including computer networks and audio and video systems.
-        #- Best New Newel
-    #- Best New Newel
-    #- Best Book
-    #- Best Article
-    #- Best New Newel
-    #- Best Book "Foundation"
+    - "2025 — Present • Electrical design engineer, technical office · ESYMA S.L. — schematics and drawings in EPLAN Electric P8 and AutoCAD, technical coordination on automation projects."
+    - "2024 — 2025 • Senior industrial electrical maintenance technician · UQUIFA and SICMA21 — preventive and corrective maintenance of industrial electrical installations."
+    - "2023 — 2024 • Senior industrial maintenance technician · AVIO Soluciones Integradas — electrical and HVAC systems."
+    - "2015 — 2022 • Partner and electronics technician · RGB Elec. — repair and maintenance of electronic equipment and automation, security and control systems."
 
 ---
 
-"Skills: Electronic analogue, Digital electronic, Measuring tools, SMD soldering, μC programming, PlatformOI Handling, Handling Proteus, Management of KiCad EDA, Handling of Multisim, Customer Support"
+I am an electrical design engineer in a technical office in Barcelona. I design electrical schematics and control panels with EPLAN Electric P8 and AutoCAD applying REBT, RIPCI, RSCIEI and ATEX regulations, work with industrial automation and Siemens PLCs, and develop embedded firmware and hardware with ESP32, STM32 and RP2040/RP2350.
 
-"Hobbies: Music, Cycling, Photography"
+My background bridges the technical office and the workshop: more than five years across industrial electrical maintenance, component-level electronics repair and technical design. That hands-on plant experience shows in how I design: clear documentation, identified protections and panels built to still be maintainable in ten years.
 
+In the open I publish projects such as local ESPHome control for Hisense/Daitsu AEH-W4G2 modules, the ID3000_Inspire_Migrator tool for fire-detection panels, and technical-office calculation tools such as ElectroBaremoPro and VoltMetericPro. You can see them on my [GitHub](https://github.com/reivajpg) and on this [portfolio's home page](/).
 
+Contact: [LinkedIn](https://www.linkedin.com/in/jpelegring) · [GitHub](https://github.com/reivajpg) · [Download CV (PDF)](/CV_Javier_Pelegrin.pdf)
 
-
-"Professional objective: My goal is to work as an electronics technician in a company that values my experience and my technical skills. As an electronics technician with over 5 years of experience in the field, I have developed a wide range of technical skills and in-depth knowledge of the latest technologies in electronics. I am looking for a company that values my skills and gives me the opportunity to apply them in interesting and challenging projects. Furthermore, I am interested in working in an environment where I can continue to learn and grow professionally, and where I can develop my skills to a more advanced level."
-
-
-
-"Additional Information, Technical skills: Knowledge of electrical and electronic circuit analysis. Ability to diagnose and solve technical problems in electronic equipment. Experience in the repair and maintenance of electronic equipment, including computers, printers, audio and video systems, and other electronic devices. Knowledge of network systems and technologies, including TCP/IP, Wi-Fi, and Ethernet. Ability to install and configure electronic systems, including computer networks and audio and video systems. Experience in soldering and handling of small electronic components. Knowledge of test and measurement tools and equipment, including multimeters, signal generators, and oscilloscopes. Knowledge of operating systems, including Windows and Linux. Ability to work in a team and collaborate with other technicians and engineers. Ability to read and understand electronic diagrams and schematics. Knowledge of programming in languages such as C, C++ and Python. Ability to work with microcontrollers and SBCs, including Arduino and Raspberry Pi. Experience in the installation and configuration of electronic security systems, such as alarm systems and security cameras. Knowledge of lighting technologies and lighting control, including LED and DMX control systems. Ability to work with large electronic components such as power supplies and control panels. Ability to work in high voltage environments and with large electrical equipment. Experience installing and configuring automation systems such as access control systems and climate control systems."
+[Versión en español](/sobre-mi)

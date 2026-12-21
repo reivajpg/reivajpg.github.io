@@ -1,6 +1,6 @@
 {
   "site": {
-    "title": "Javier Pelegrín González — Diseño eléctrico, automatización industrial y sistemas embebidos",
+    "title": "Javier Pelegrín González — Electrical design, industrial automation and embedded systems",
     "base_url": "/",
     "favicon": "/images/favicon.png",
     "logo": "/images/logo.png",
@@ -22,27 +22,27 @@
   },
   "params": {
     "tag_manager_id": "",
-    "footer_content": "Diseño eléctrico, automatización industrial y sistemas embebidos. Barcelona, España.",
+    "footer_content": "Electrical design, industrial automation and embedded systems. Barcelona, Spain.",
     "copyright": "© 2026 Javier Pelegrín González"
   },
   "metadata": {
     "meta_author": "Javier Pelegrín González",
     "meta_image": "/images/og-image.png",
-    "meta_description": "Portfolio y blog de Javier Pelegrín González: diseño eléctrico y oficina técnica, automatización industrial Siemens, sistemas embebidos ESP32/STM32/RP2040 y electrónica a nivel de componente. Barcelona, España."
+    "meta_description": "Portfolio and blog of Javier Pelegrín González: electrical design and technical office work, Siemens industrial automation, ESP32/STM32/RP2040 embedded systems and component-level electronics. Barcelona, Spain."
   },
   "widgets": {
     "about": {
       "enable": true,
-      "content": "Diseño eléctrico y oficina técnica, automatización industrial Siemens y sistemas embebidos ESP32/STM32/RP2040. Barcelona, España."
+      "content": "Electrical design and technical office work, Siemens industrial automation and ESP32/STM32/RP2040 embedded systems. Barcelona, Spain."
     },
     "featured_posts": {
       "enable": true,
-      "title": "Categorías del blog",
+      "title": "Blog categories",
       "showPost": 3
     },
     "categories": {
       "enable": true,
-      "title": "Categorías del blog"
+      "title": "Blog categories"
     },
     "newsletter": {
       "enable": false,
