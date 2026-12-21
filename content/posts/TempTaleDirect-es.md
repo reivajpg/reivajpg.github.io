@@ -1,7 +1,7 @@
 ---
 unlisted: true
 title: "Reutilizacion de TempTale Ultra"
-image: https://raw.githubusercontent.com/reivajpg/AEH-W4G2-ESPHome/HEAD/docs/images/aeh-w4g2-pcb-back-wiring.jpg
+image: https://cdn.hackaday.io/images/resize/600x600/3520311687189928360.jpeg
 Author: ReivaJPG
 date: 2025-02-22
 categories: ["mod", "Teardown", "flash", "ARM", "STM32"]
@@ -9,6 +9,10 @@ featured: true
 ---
 
 [English version →](/posts/TempTaleDirect)
+
+![Desarme del TempTale Ultra](https://cdn.hackaday.io/images/resize/600x600/3520311687189928360.jpeg)
+*TempTale Ultra y su PCB (STM32L152RC). Foto: [proyecto en Hackaday](https://hackaday.io/project/191592-free-devboard-from-a-used-up-temperature-logger).*
+
 ##Que es TempTales
 TempTale es una línea de monitores de temperatura muy prácticos. Deja uno donde sea sensible justo antes del envío de un producto critico y el destinatario puede  verificar rápidamente que la temperatura del paquete se mantuvo durante todo el envío. Abriendo un archivo PDF generado automáticamente en el dispositivo.
 El dispositivo aparece como un dispositivo de almacenamiento masivo USB con un archivo PDF  a bordo.

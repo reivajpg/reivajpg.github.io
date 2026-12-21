@@ -2,13 +2,19 @@
 unlisted: true
 title: "Migrar centrales Notifier ID3000 a Inspire E10 sin perder dispositivos ni reglas Cause & Effect"
 date: 2026-12-20T08:00:00Z
-image: https://opengraph.githubassets.com/1/reivajpg/ID3000_Inspire_Migrator
+image: https://triplestarfireandsecurity.com/wp-content/uploads/2026/04/Notifier_Inspire_Panel_Front_Face_Close_Up-1.jpg
 categories: ["PCI", "Notifier", "Python"]
 featured: true
 draft: false
 ---
 
 [English version →](/posts/id3000-inspire-migrator)
+
+![Notifier ID3000](https://www.notifier.es/media/zoo/images/ID3000_3f3559af7c8dce0b4eb82c5d434e5a05.jpg)
+*Central Notifier ID3000.*
+
+![Notifier Inspire E10](https://triplestarfireandsecurity.com/wp-content/uploads/2026/04/Notifier_Inspire_Panel_Front_Face_Close_Up-1.jpg)
+*Central Notifier Inspire E10.*
 En protección contra incendios hay instalaciones que funcionan desde hace años con centrales Notifier ID3000 e ID2000. Cuando toca modernizar a una Inspire E10, la migración no es solo cambiar la central: hay que conservar lazos, dispositivos, zonas, etiquetas y, lo más delicado, las reglas Cause & Effect que definen qué ocurre cuando salta cada detector. En un sistema PCI, perder una regla no es un inconveniente: es un problema de seguridad y de normativa.
 
 ## Dónde falla la migración estándar
