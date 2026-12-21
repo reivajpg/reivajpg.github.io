@@ -1,7 +1,7 @@
 ---
 title: "Local ESPHome control of the Hisense/Daitsu AEH-W4G2 Wi-Fi module, with no cloud"
 date: 2026-12-18T08:00:00Z
-image: /images/post/post-5.png
+image: https://raw.githubusercontent.com/reivajpg/AEH-W4G2-ESPHome/HEAD/docs/images/aeh-w4g2-pcb-front-case.jpg
 categories: ["ESPHome", "Home Assistant", "hardware"]
 featured: true
 draft: false

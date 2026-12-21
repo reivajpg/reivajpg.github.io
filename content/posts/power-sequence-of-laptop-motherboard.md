@@ -1,7 +1,7 @@
 ---
 title: "Laptop Motherboard Power-On Sequence"
 date: 2023-05-31T10:00:00Z
-image: /images/post/post-2.png
+image: /images/post/power-on-sequence-diagram.jpg
 categories: ["laptop","motherboard","repair"]
 featured: false
 draft: false

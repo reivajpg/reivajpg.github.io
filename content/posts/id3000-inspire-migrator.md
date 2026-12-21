@@ -1,7 +1,7 @@
 ---
 title: "Migrating Notifier ID3000 panels to Inspire E10 without losing devices or Cause & Effect rules"
 date: 2026-12-20T08:00:00Z
-image: /images/post/post-7.png
+image: https://opengraph.githubassets.com/1/reivajpg/ID3000_Inspire_Migrator
 categories: ["PCI", "Notifier", "Python"]
 featured: true
 draft: false

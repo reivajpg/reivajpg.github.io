@@ -1,7 +1,7 @@
 ---
 title: "ElectroBaremoPro: price schedules, tariffs and electrical quotes in a PWA that works with no coverage"
 date: 2026-12-15T08:00:00Z
-image: /images/post/post-3.png
+image: https://opengraph.githubassets.com/1/reivajpg/ElectroBaremoPro
 categories: ["technical office", "PWA", "electricity"]
 featured: false
 draft: false

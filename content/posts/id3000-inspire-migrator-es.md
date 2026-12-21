@@ -2,7 +2,7 @@
 unlisted: true
 title: "Migrar centrales Notifier ID3000 a Inspire E10 sin perder dispositivos ni reglas Cause & Effect"
 date: 2026-12-20T08:00:00Z
-image: /images/post/post-7.png
+image: https://opengraph.githubassets.com/1/reivajpg/ID3000_Inspire_Migrator
 categories: ["PCI", "Notifier", "Python"]
 featured: true
 draft: false

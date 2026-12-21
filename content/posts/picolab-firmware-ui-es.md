@@ -2,7 +2,7 @@
 unlisted: true
 title: "Contribuyendo a PicoLab: firmware y Web UI para una multitool embebida con RP2350"
 date: 2026-12-14T08:00:00Z
-image: /images/post/post-8.png
+image: https://raw.githubusercontent.com/CoretechR/PicoLab/HEAD/images/picolab.jpg
 categories: ["RP2040", "firmware", "open source"]
 featured: false
 draft: false

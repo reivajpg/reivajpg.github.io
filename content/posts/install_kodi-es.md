@@ -2,7 +2,7 @@
 unlisted: true
 title: Instalando Kodi en un Smart TV LG con WebOS
 date: 2023-04-04T02:00:00Z
-image: /images/post/post-2.png
+image: /images/post/root_webos/webos-homebrew-root-telnet.jpg
 categories: ["webos"]
 featured: true
 draft: false

@@ -2,7 +2,7 @@
 unlisted: true
 title: "Development ESP "
 date: 2024-06-15T08:00:00Z
-image: /images/post/post-5.png
+image: https://raw.githubusercontent.com/reivajpg/My_PIO_Projects/HEAD/Documents/WIFI-NodeM-ESP8266-CH340G.jpg
 categories: ["programming", "ESP32", "ESP8266"]
 featured: true
 draft: false

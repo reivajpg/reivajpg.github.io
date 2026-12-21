@@ -1,5 +1,6 @@
 ---
 title: "Reusing the TempTale Ultra"
+image: https://raw.githubusercontent.com/reivajpg/AEH-W4G2-ESPHome/HEAD/docs/images/aeh-w4g2-pcb-back-wiring.jpg
 Author: ReivaJPG
 date: 2025-02-22
 categories: ["mod", "Teardown", "flash", "ARM", "STM32"]

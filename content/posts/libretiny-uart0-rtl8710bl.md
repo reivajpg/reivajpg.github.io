@@ -1,7 +1,7 @@
 ---
 title: "Root cause of a silent UART: the LibreTiny RX regression on the RTL8710BL"
 date: 2026-12-19T08:00:00Z
-image: /images/post/post-6.png
+image: https://opengraph.githubassets.com/1/libretiny-eu/libretiny
 categories: ["firmware", "debugging", "RTL8710BL"]
 featured: true
 draft: false
