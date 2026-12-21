@@ -11,7 +11,11 @@ const SearchPage = () => {
   const { posts } = useSearchContext();
 
   const searchResults = posts.filter((product) => {
-    if (product.frontmatter.draft || !product.frontmatter.title) {
+    if (
+      product.frontmatter.draft ||
+      product.frontmatter.unlisted ||
+      !product.frontmatter.title
+    ) {
       return false;
     }
     if (slugify(product.frontmatter.title).includes(keyword)) {

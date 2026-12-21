@@ -31,7 +31,7 @@ const Article = ({
 
 // get post single slug
 export const getStaticPaths = () => {
-  const allSlug = getSinglePage(`content/${blog_folder}`);
+  const allSlug = getSinglePage(`content/${blog_folder}`, true);
   const paths = allSlug.map((item) => ({
     params: {
       single: item.slug,
@@ -48,7 +48,8 @@ export const getStaticPaths = () => {
 export const getStaticProps = async ({ params }) => {
   const { single } = params;
   const posts = getSinglePage(`content/${blog_folder}`);
-  const post = posts.find((p) => p.slug == single);
+  const allPosts = getSinglePage(`content/${blog_folder}`, true);
+  const post = allPosts.find((p) => p.slug == single);
   const mdxContent = await parseMDX(post.content);
   // related posts
   const relatedPosts = posts.filter((p) =>
