@@ -1,5 +1,5 @@
 ---
-title: "Contribuyendo a PicoLab: firmware y Web UI para una multitool embebida con RP2350"
+title: "Contributing to PicoLab: firmware and Web UI for an embedded multitool built on the RP2350"
 date: 2026-12-14T08:00:00Z
 image: /images/post/post-8.png
 categories: ["RP2040", "firmware", "open source"]
@@ -7,25 +7,27 @@ featured: false
 draft: false
 ---
 
-PicoLab es una multitool embebida de código abierto construida sobre el RP2350 de Raspberry Pi: osciloscopio de 4 canales, analizador lógico de 8 canales, fuente ajustable, control GPIO, registrador de datos y maestros de bus UART, SPI e I2C. Todo se maneja desde una interfaz web servida por el propio dispositivo a través del enlace USB, sin instalar software en el ordenador. Es exactamente el tipo de instrumento que me gusta tener en el banco: pequeño, abierto y hackeable.
+[Versión en español →](/posts/picolab-firmware-ui-es)
 
-## Qué aporté
+PicoLab is an open-source embedded multitool built on Raspberry Pi's RP2350: a 4-channel oscilloscope, an 8-channel logic analyzer, an adjustable power supply, GPIO control, a data logger and UART, SPI and I2C bus masters. Everything is operated from a web interface served by the device itself over the USB link, with no software to install on the computer. It is exactly the kind of instrument I like to have on the bench: small, open and hackable.
 
-Trabajé sobre un fork y preparé un conjunto amplio de mejoras de firmware y Web UI, que presenté al proyecto en el [PR #4](https://github.com/CoretechR/PicoLab/pull/4). Entre ellas:
+## What I contributed
 
-- Un **Servo Tester** para probar servos directamente desde la interfaz.
-- **Curvas PWM con duty en coma flotante**, para un control más fino que el entero clásico.
-- **Optimizaciones de RAM y Flash**, críticas en un microcontrolador donde la propia interfaz web vive en memoria.
-- **Mediciones en vivo** y mejoras en osciloscopio, analizador lógico y terminal UART.
-- **Server-Sent Events multitab**, para que varias pestañas del navegador compartan el estado sin pisarse.
-- Integración continua (CI) para compilar y verificar el firmware en cada cambio.
+I worked on a fork and prepared a broad set of firmware and Web UI improvements, which I submitted to the project in [PR #4](https://github.com/CoretechR/PicoLab/pull/4). Among them:
 
-## Lo que aprendí del proceso
+- A **Servo Tester** for testing servos directly from the interface.
+- **PWM curves with floating-point duty**, for finer control than the classic integer approach.
+- **RAM and Flash optimizations**, critical on a microcontroller where the web interface itself lives in memory.
+- **Live measurements** and improvements to the oscilloscope, logic analyzer and UART terminal.
+- **Multi-tab Server-Sent Events**, so several browser tabs can share the state without stepping on each other.
+- Continuous integration (CI) to build and verify the firmware on every change.
 
-Contribuir a un proyecto ajeno obliga a otra disciplina: no basta con que funcione en tu banco, tiene que encajar con el estilo visual y las decisiones del mantenedor. Max, el autor de PicoLab, agradeció el trabajo y se tomó tiempo para revisar y retocar la interfaz nueva buscando consistencia. Esa conversación es parte del open source sano: código, revisión y paciencia.
+## What I learned from the process
 
-También confirmé algo que aplico en automatización industrial: en sistemas embebidos, cada kilobyte cuenta. Servir una interfaz web completa desde un RP2350 exige medir, optimizar y renunciar a lo accesorio, igual que al dimensionar un cuadro o un programa de PLC.
+Contributing to someone else's project demands a different discipline: it is not enough for it to work on your bench, it has to fit in with the maintainer's visual style and decisions. Max, PicoLab's author, appreciated the work and took the time to review and refine the new interface in search of consistency. That conversation is part of healthy open source: code, review and patience.
 
-El PR sigue abierto a la espera de revisión, y mi fork con todo el trabajo está en [github.com/reivajpg/PicoLab](https://github.com/reivajpg/PicoLab). Si te gusta la electrónica de banco, PicoLab merece un vistazo: es una herramienta real, construida en abierto.
+I also confirmed something I apply in industrial automation: in embedded systems, every kilobyte counts. Serving a complete web interface from an RP2350 means measuring, optimizing and giving up the non-essential, just as when sizing a panel or a PLC program.
 
-Para mí, además, es una forma de devolver a la comunidad lo que uso cada semana: ESPHome, LibreTiny, PlatformIO y tantas librerías abiertas que hacen posible mi trabajo. Contribuir código es también una forma de aprender en público.
+The PR is still open awaiting review, and my fork with all the work is at [github.com/reivajpg/PicoLab](https://github.com/reivajpg/PicoLab). If you like bench electronics, PicoLab is worth a look: it is a real tool, built in the open.
+
+For me, it is also a way of giving back to the community what I use every week: ESPHome, LibreTiny, PlatformIO and so many open libraries that make my work possible. Contributing code is also a way of learning in public.
