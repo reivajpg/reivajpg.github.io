@@ -1,13 +1,13 @@
 {
   "site": {
-    "title": "ReivaJPG Personal Blog",
+    "title": "Javier Pelegrín González — Diseño eléctrico, automatización industrial y sistemas embebidos",
     "base_url": "/",
     "favicon": "/images/favicon.png",
     "logo": "/images/logo.png",
     "logo_white": "/images/logo-light.png",
     "logo_width": "150",
     "logo_height": "39",
-    "logo_text": "Geeky"
+    "logo_text": "Javier Pelegrín."
   },
   "settings": {
     "theme_switcher": true,
@@ -22,39 +22,39 @@
   },
   "params": {
     "tag_manager_id": "",
-    "footer_content": "Electronica y Programacion",
-    "copyright": "Designed and Developed By Statichunt"
+    "footer_content": "Diseño eléctrico, automatización industrial y sistemas embebidos. Barcelona, España.",
+    "copyright": "© 2026 Javier Pelegrín González"
   },
   "metadata": {
-    "meta_author": "ReivaJPG",
+    "meta_author": "Javier Pelegrín González",
     "meta_image": "/images/og-image.png",
-    "meta_description": "ReivaJPG Blog"
+    "meta_description": "Portfolio y blog de Javier Pelegrín González: diseño eléctrico y oficina técnica, automatización industrial Siemens, sistemas embebidos ESP32/STM32/RP2040 y electrónica a nivel de componente. Barcelona, España."
   },
   "widgets": {
     "about": {
       "enable": true,
-      "content": "widgets widgets widgets widgets widgets Lorem ipsum dolor sit amet, conse tfctetur adipiscing elit. Vel in in donec iaculis tempasus odio nunc laoreet . Libero ullam rgscorper."
+      "content": "Diseño eléctrico y oficina técnica, automatización industrial Siemens y sistemas embebidos ESP32/STM32/RP2040. Barcelona, España."
     },
     "featured_posts": {
       "enable": true,
-      "title": "Blog Categories",
+      "title": "Categorías del blog",
       "showPost": 3
     },
     "categories": {
       "enable": true,
-      "title": "Blog Categories"
+      "title": "Categorías del blog"
     },
     "newsletter": {
-      "enable": true,
-      "title": "Newsletter",
-      "content": "Join thousands of Tiny Salt subscribers and get our best recipes delivered each week!",
+      "enable": false,
+      "title": "",
+      "content": "",
       "privacy_policy_page": "#",
       "malichipm_url": ""
     }
   },
   "disqus": {
-    "enable": true,
-    "shortname": "themefisher-template",
+    "enable": false,
+    "shortname": "",
     "settings": {}
   }
 }
