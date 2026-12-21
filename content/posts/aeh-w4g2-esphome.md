@@ -30,3 +30,22 @@ The repository contains the complete flashing guide, the analysis of the origina
 If you have a Hisense or Daitsu with this dongle, you can replicate it by following the step-by-step guide: [github.com/reivajpg/AEH-W4G2-ESPHome](https://github.com/reivajpg/AEH-W4G2-ESPHome).
 
 A note on safety: the process is reversible because the original dump is saved before touching anything. That is the difference between experimenting and doing engineering: there is always a documented way back.
+
+## Running in Home Assistant
+
+This is the Daitsu DS-12KKD WIFI unit it was tested on, and how the device looks once ESPHome exposes it in Home Assistant: climate control with modes, fan speeds and presets (boost, eco, sleep, quiet, +8 °C), plus sensors and configuration entities.
+
+![Daitsu DS-12KKD WIFI indoor unit label](/images/post/aeh-w4g2-esphome/daitsu-ds12kkd-label.jpg)
+*Daitsu DS-12KKD WIFI indoor unit.*
+
+![Home Assistant climate card for the Daitsu AC](/images/post/aeh-w4g2-esphome/ha-climate.jpg)
+*Climate card: setpoint, current temperature, mode and preset.*
+
+![Fan modes in Home Assistant](/images/post/aeh-w4g2-esphome/ha-fan-modes.jpg)
+*Fan modes: auto, low, medium, high, quiet and turbo.*
+
+![Presets in Home Assistant](/images/post/aeh-w4g2-esphome/ha-presets.jpg)
+*Presets: boost, eco, sleep, quiet and +8 °C.*
+
+![Device entities in Home Assistant](/images/post/aeh-w4g2-esphome/ha-device-entities.jpg)
+*Controls, sensors and configuration entities exposed by ESPHome.*
